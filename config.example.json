@@ -1,0 +1,30 @@
+{
+    "telegram": {
+        "token": "YOUR_TELEGRAM_BOT_TOKEN",
+        "chat_id": "@YourChannel",
+        "proxy": null
+    },
+    "processed_file": "processed_videos.txt",
+    "pending_file": "pending_posts.json",
+    "subreddits": ["whatcouldgowrong"],
+    "poll_interval_seconds": 900,
+    "socialtap_max_age_seconds": 3600,
+    "max_post_age_minutes": 180,
+    "max_startup_posts": 3,
+    "send_retry_attempts": 2,
+    "pending_max_attempts": 10,
+    "ytdlp": {
+        "proxy": null
+    },
+    "translation": {
+        "ai_enabled": true,
+        "pollinations_url": "https://text.pollinations.ai/openai",
+        "pollinations_model": "openai",
+        "pollinations_api_key": null,
+        "deepseek_api_key": null,
+        "deepseek_base_url": "https://api.deepseek.com",
+        "deepseek_model": "deepseek-chat",
+        "rate_limit_wait_seconds": 75
+    },
+    "translation_backend_timeout_seconds": 35
+}

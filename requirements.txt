@@ -1,0 +1,5 @@
+python-telegram-bot==22.7
+deep-translator==1.11.4
+yt-dlp==2026.10.21
+aiofiles==24.1.0
+requests==2.34.2

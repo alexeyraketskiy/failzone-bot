@@ -1,0 +1,39 @@
+# Secrets / credentials
+config.json
+cookies.txt
+.env
+
+# Runtime state
+bot.log
+bot.log.*
+bot_stdout.log
+bot_stderr.log
+pending_posts.json
+global_processed.json
+processed_videos.txt
+.failzonebot.lock
+update_checker_cache.pkl
+*.tmp
+
+# Downloaded / temporary media
+*.mp4
+*.m4a
+*.part
+*.ytdl
+DASHPlaylist*
+
+# Local environments and backups
+myenv/
+venv/
+backup/
+__pycache__/
+*.pyc
+db/
+0.27.0
+20.0
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

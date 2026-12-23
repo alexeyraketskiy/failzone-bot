@@ -1,0 +1,52 @@
+[Unit]
+Description=FailZoneBot (Reddit clips -> Telegram channel, isolated)
+Documentation=file:/opt/failzone-bot/deploy/README.md
+After=network-online.target
+Wants=network-online.target
+# Independent of x-ui/xray/nginx/carpool-bot: no ports are opened.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=failzonebot
+Group=failzonebot
+WorkingDirectory=/opt/failzone-bot
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/opt/failzone-bot/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/failzone-bot/venv/bin/python -u /opt/failzone-bot/failzone_bot.py
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+KillSignal=SIGTERM
+# Lower CPU/IO priority so other bots and the VPN keep priority.
+Nice=10
+CPUWeight=50
+IOWeight=50
+MemoryMax=700M
+
+# --- process isolation ---
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/failzone-bot
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=failzone-bot
+
+[Install]
+WantedBy=multi-user.target
