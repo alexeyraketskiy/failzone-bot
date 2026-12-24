@@ -1,6 +1,6 @@
 # FailZoneBot
 
-Reddit video clips from `r/whatcouldgowrong` -> Russian caption -> Telegram channel.
+Reddit video clips from `r/whatcouldgowrong` and `r/CrazyFuckingVideos` -> Russian caption -> Telegram channel.
 
 The bot runs on a small isolated VPS service and keeps a persistent retry queue.
 It never marks a post as processed until the video was really posted (or the
@@ -8,9 +8,13 @@ same video was already posted before).
 
 ## Features
 
-- **Post source:** SocialTap's Reddit API (keyless free tier, 25 counted
-  requests/day per IP). The bot polls every 15 minutes but asks for a fresh
-  list at most hourly; cached SocialTap answers do not count against the quota.
+- **Post sources:** configurable via `subreddits` — currently
+  `whatcouldgowrong` and `CrazyFuckingVideos`. Reads SocialTap's Reddit API
+  (keyless free tier, 25 counted requests/day per IP). The bot polls every 15
+  minutes but asks for a fresh list only every ~2.25 hours per source
+  (`socialtap_max_age_seconds: 8100`); cached SocialTap answers do not count
+  against the quota, so both sources together use at most ~22 counted
+  requests/day (about 11 per subreddit).
 - **Media:** yt-dlp downloads the best <=720p video + audio from Reddit's DASH
   manifest; ffmpeg merges them. YouTube link posts are supported through
   yt-dlp + `cookies.txt`.
